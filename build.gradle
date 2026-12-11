@@ -1,0 +1,14 @@
+dependencies {
+    // Target server is Liferay DXP 7.4 (javax.servlet), regardless of the
+    // workspace product: pin the 7.4 API strictly for this module.
+    compileOnly(group: "com.liferay.portal", name: "release.dxp.api") {
+        version {
+            strictly "7.4.13.u80"
+        }
+    }
+}
+
+// Liferay DXP 7.4 may run on Java 11: do not emit Java 17 bytecode.
+tasks.withType(JavaCompile).configureEach {
+    options.release = 11
+}
